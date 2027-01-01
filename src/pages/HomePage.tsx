@@ -1,16 +1,14 @@
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ArrowDown, ArrowRight, Calendar, Phone, Star, User } from 'lucide-react';
+import { ArrowDown, ArrowRight, Calendar, Star, User } from 'lucide-react';
 import { SafeImage } from '../components/SafeImage';
 import { CTABanner } from '../components/CTABanner';
 import { WhatsAppIcon } from '../components/SocialIcons';
 import {
-  buildPhoneUrl,
   buildWhatsAppUrl,
   EXPERTISE_ITEMS,
   HERO_IMAGES,
   HOME_STATS,
-  SITE,
 } from '../config/site';
 
 export function HomePage() {
@@ -31,60 +29,46 @@ export function HomePage() {
             loading="eager"
             decoding="sync"
             wrapperClassName="h-full w-full"
-            className="h-full w-full object-cover object-[76%_center] md:object-right photo-warm-hero"
+            className="h-full w-full object-cover object-[65%_center] md:object-right photo-warm-hero"
           />
-          {/* Single light directional scrim strictly behind text */}
+          {/* Subtle bottom-edge scrim on mobile, compact left-side scrim on desktop */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#070707]/85 via-[#070707]/35 to-[#070707]/15 md:bg-gradient-to-r md:from-[#070707]/90 md:via-[#070707]/45 md:via-38% md:to-transparent"
+            className="absolute inset-0 bg-gradient-to-t from-[#070707]/85 via-[#070707]/25 via-38% to-transparent md:bg-gradient-to-r md:from-[#070707]/80 md:via-[#070707]/30 md:via-40% md:to-transparent"
           />
         </div>
 
-        <div className="relative mx-auto flex min-h-[540px] md:min-h-[620px] max-w-7xl flex-col justify-between px-4 sm:px-6 lg:px-8 pt-16 sm:pt-20 pb-8 md:pb-7">
+        <div className="relative mx-auto flex h-[52svh] min-h-[360px] max-h-[460px] md:h-auto md:min-h-[600px] md:max-h-none max-w-7xl flex-col justify-end md:justify-between px-4 sm:px-6 lg:px-8 pb-6 md:pt-20 md:pb-7">
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            className="my-auto max-w-xl"
+            transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+            className="md:my-auto max-w-xl"
           >
-            <h1
-              className="font-display font-semibold tracking-tight leading-[1.06] drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]"
-              style={{ fontSize: 'clamp(2.45rem, 5.2vw, 4.25rem)' }}
-            >
-              <span className="block text-[#F4EEE3]">Building Dreams...</span>
-              <span className="block text-[#D4AE5C] mt-1">Creating Landmarks.</span>
+            <h1 className="font-display font-semibold tracking-tight leading-tight whitespace-nowrap text-[clamp(1.65rem,7vw,2.2rem)] md:text-5xl lg:text-6xl drop-shadow-[0_2px_12px_rgba(0,0,0,0.65)]">
+              <span className="text-[#F4EEE3]">Building</span>{' '}
+              <span className="text-[#D4AE5C]">Landmarks.</span>
             </h1>
 
-            <p className="mt-4 sm:mt-5 text-[15px] sm:text-[17px] text-[#F4EEE3]/92 font-normal drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]">
-              {SITE.subtitle}
-            </p>
-            <p className="mt-1.5 text-[14px] sm:text-[15px] text-[#D4AE5C] font-medium drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]">
-              {SITE.tagline} | Harihar, Karnataka
+            <p className="mt-1.5 md:mt-3.5 text-xs tracking-wide text-[#F4EEE3]/90 md:text-base font-normal drop-shadow-[0_1px_6px_rgba(0,0,0,0.65)]">
+              Civil Construction • Harihar
             </p>
 
-            {/* Mobile CTAs avoid duplicating the fixed bottom Call Owner bar */}
-            <div className="mt-7 sm:mt-8 flex flex-wrap items-center gap-3">
+            {/* Desktop-only CTAs (MobileStickyBar handles Call & WhatsApp on phones) */}
+            <div className="hidden md:flex mt-8 items-center gap-3.5">
               <Link
                 to="/contact"
-                className="inline-flex md:hidden min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#D4AE5C] px-6 py-2.5 text-[14px] font-semibold text-[#070707] transition-all duration-200 hover:bg-[#E3C57E]"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#D4AE5C] px-7 py-2.5 text-[14px] font-semibold text-[#070707] transition-all duration-200 hover:bg-[#E3C57E] active:scale-[0.98]"
               >
                 <span>Get Free Quote</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </Link>
 
               <a
-                href={buildPhoneUrl()}
-                className="hidden md:inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#D4AE5C] px-7 py-2.5 text-[14px] font-semibold text-[#070707] transition-all duration-200 hover:bg-[#E3C57E] active:scale-[0.98]"
-              >
-                <Phone className="h-4 w-4 stroke-[2.2]" aria-hidden="true" />
-                <span>Call Owner</span>
-              </a>
-
-              <a
                 href={buildWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[46px] md:min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#D4AE5C]/70 bg-[#070707]/80 px-6 md:px-7 py-2.5 text-[14px] font-semibold text-[#F4EEE3] transition-all duration-200 hover:border-[#E3C57E] hover:bg-[#1A1A1A] active:scale-[0.98]"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full border border-[#D4AE5C]/70 bg-[#070707]/80 px-7 py-2.5 text-[14px] font-semibold text-[#F4EEE3] transition-all duration-200 hover:border-[#E3C57E] hover:bg-[#1A1A1A] active:scale-[0.98]"
               >
                 <WhatsAppIcon className="h-4 w-4 text-[#1FA855]" />
                 <span>WhatsApp</span>
@@ -92,7 +76,7 @@ export function HomePage() {
             </div>
           </motion.div>
 
-          {/* Scroll Down Indicator hidden on mobile so sticky bar never slices it */}
+          {/* Scroll Down Indicator hidden on mobile */}
           <div className="hidden md:flex pt-10 justify-center">
             <button
               type="button"

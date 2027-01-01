@@ -29,6 +29,7 @@ export function HeroBanner({
           variant="dark"
           loading="eager"
           decoding="sync"
+          fetchPriority="high"
           wrapperClassName="h-full w-full"
           className="h-full w-full object-cover object-[76%_center] md:object-right photo-warm-hero"
         />

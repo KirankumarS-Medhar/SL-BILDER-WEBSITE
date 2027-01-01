@@ -3,8 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, Phone, X } from 'lucide-react';
 import { LogoSL } from './LogoSL';
-import { WhatsAppIcon } from './SocialIcons';
-import { buildPhoneUrl, buildWhatsAppUrl, NAV_LINKS, SITE } from '../config/site';
+import { buildPhoneUrl, NAV_LINKS, SITE } from '../config/site';
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -100,7 +99,7 @@ export function Navbar() {
         </button>
       </div>
 
-      {/* Mobile Slide-Down Drawer */}
+      {/* Mobile Slide-Down Drawer: no duplicate Call/WhatsApp buttons (handled by MobileStickyBar) */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -111,7 +110,7 @@ export function Navbar() {
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="md:hidden overflow-hidden bg-[#070707] border-t border-[#D4AE5C]/20"
           >
-            <nav aria-label="Mobile Navigation" className="px-4 py-5 space-y-1">
+            <nav aria-label="Mobile Navigation" className="px-4 py-4 space-y-1">
               {NAV_LINKS.map((link) => (
                 <NavLink
                   key={link.to}
@@ -129,25 +128,6 @@ export function Navbar() {
                   <span className="text-[#D4AE5C]/60 text-xs">›</span>
                 </NavLink>
               ))}
-
-              <div className="pt-4 mt-3 border-t border-[#D4AE5C]/20 grid grid-cols-2 gap-3">
-                <a
-                  href={buildPhoneUrl()}
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#D4AE5C] px-4 text-[14px] font-semibold text-[#070707] transition-colors hover:bg-[#E3C57E]"
-                >
-                  <Phone className="h-4 w-4" aria-hidden="true" />
-                  <span>Call Owner</span>
-                </a>
-                <a
-                  href={buildWhatsAppUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#1FA855] px-4 text-[14px] font-semibold text-[#F4EEE3] transition-colors hover:bg-[#188F46]"
-                >
-                  <WhatsAppIcon className="h-4 w-4" />
-                  <span>WhatsApp</span>
-                </a>
-              </div>
             </nav>
           </motion.div>
         )}

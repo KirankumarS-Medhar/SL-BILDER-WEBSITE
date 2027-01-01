@@ -93,10 +93,10 @@ export function LogoSL({ className = '', compact = false }: LogoSLProps) {
       {!compact && (
         <div className="flex flex-col leading-none whitespace-nowrap">
           <span className="font-display text-[12px] sm:text-[13px] font-semibold tracking-[0.12em] text-[#F4EEE3] uppercase">
-            <AmpText text="S.L. Builders &" />
+            S.L. Builders
           </span>
           <span className="font-display text-[12px] sm:text-[13px] font-semibold tracking-[0.12em] text-[#D4AE5C] uppercase mt-1">
-            Developers
+            <AmpText text="& Developers" />
           </span>
         </div>
       )}

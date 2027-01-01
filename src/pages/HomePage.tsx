@@ -28,6 +28,7 @@ export function HomePage() {
             variant="dark"
             loading="eager"
             decoding="sync"
+            fetchPriority="high"
             wrapperClassName="h-full w-full"
             className="h-full w-full object-cover object-[65%_center] md:object-right photo-warm-hero"
           />

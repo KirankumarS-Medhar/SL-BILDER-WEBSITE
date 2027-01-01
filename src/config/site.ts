@@ -50,8 +50,8 @@ const MAP_QUERY = encodeURIComponent(
 );
 
 export const SITE = {
-  brandLine1: 'S.L. Builders &',
-  brandLine2: 'Developers',
+  brandLine1: 'S.L. Builders',
+  brandLine2: '& Developers',
   brandFull: 'S.L. Builders & Developers',
   tagline: 'Satisfaction with work',
   subtitle: 'Civil Construction • Architecture • Real Estate',
@@ -101,9 +101,9 @@ export const HERO_IMAGES = {
   home: '/images/hero-home.jpg',
   about: '/images/hero-about.jpg',
   services: '/images/hero-services.jpg',
-  projects: '/images/hero-projects.jpg',
+  projects: '/images/project-6.jpg',
   process: '/images/hero-process.jpg',
-  contact: '/images/hero-contact.jpg',
+  contact: '/images/project-2.jpg',
   aboutHouse: '/images/about-house.jpg',
   processVilla: '/images/process-villa.jpg',
 } as const;
@@ -234,12 +234,12 @@ export const SERVICES: ServiceItem[] = [
 ];
 
 export const SERVICE_DROPDOWN_OPTIONS = [
-  'House / Commercial Construction',
-  'Structural Details and Estimation',
-  'Land Development and Conversion',
-  'Civil Plans and Approvals',
-  '2D/3D Plans and Elevations',
-  'Interior and Exterior Design',
+  'Building Construction',
+  'Structural Estimation',
+  'Land Development',
+  'Civil Plans & Approvals',
+  '2D/3D Elevations',
+  'Interior & Exterior',
   'Other',
 ];
 
@@ -287,13 +287,13 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'project-4',
-    title: '3-Floor Residential House',
+    title: 'Modern Villa Design',
     category: 'Residential',
     location: 'Harihar',
     image: '/images/project-4.jpg',
-    alt: 'Contemporary white and wood three-floor residential house exterior',
+    alt: 'Modern two-floor white and wood villa exterior with pool',
     summary:
-      'Spacious multi-floor home featuring wide balconies, wood ceiling accents, and bright daylight rooms.',
+      'Spacious modern villa featuring wide balconies, wood ceiling accents, and bright daylight rooms.',
     scope: '2D/3D Elevation, Approvals and Construction',
   },
   {

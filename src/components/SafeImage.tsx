@@ -19,6 +19,7 @@ export function SafeImage({
   wrapperClassName = '',
   loading = 'lazy',
   decoding = 'async',
+  fetchPriority,
   ...props
 }: SafeImageProps) {
   const [loaded, setLoaded] = useState(loading === 'eager');
@@ -55,6 +56,7 @@ export function SafeImage({
         alt={alt}
         loading={loading}
         decoding={decoding}
+        fetchPriority={fetchPriority}
         onLoad={() => setLoaded(true)}
         onError={() => setFailed(true)}
         className={`transition-opacity duration-300 ${

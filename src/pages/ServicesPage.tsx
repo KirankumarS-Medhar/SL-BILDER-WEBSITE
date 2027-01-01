@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
@@ -60,6 +61,9 @@ export function ServicesPage() {
                     src={service.image}
                     alt={service.alt}
                     variant="light"
+                    loading={idx === 0 ? 'eager' : 'lazy'}
+                    decoding={idx === 0 ? 'sync' : 'async'}
+                    fetchPriority={idx === 0 ? 'high' : undefined}
                     wrapperClassName="h-full w-full"
                     className="h-full w-full object-cover photo-warm-card transition-transform duration-500 group-hover:scale-105"
                   />
@@ -105,24 +109,35 @@ export function ServicesPage() {
         backgroundImage={HERO_IMAGES.services}
         customActions={
           <>
-            <a
-              href={buildPhoneUrl()}
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#D4AE5C] px-6 text-[14px] font-semibold text-[#070707] transition-colors hover:bg-[#E3C57E]"
+            {/* Mobile shows single action so Call/WhatsApp don't duplicate MobileStickyBar */}
+            <Link
+              to="/contact"
+              className="inline-flex md:hidden min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#D4AE5C] px-7 text-[14px] font-semibold text-[#070707] transition-colors hover:bg-[#E3C57E]"
             >
-              <Phone className="h-4 w-4" aria-hidden="true" />
-              <span>Call Owner</span>
-            </a>
-            <a
-              href={buildWhatsAppUrl(
-                'Hello S.L. Builders & Developers, I would like to speak with your civil engineers about my project.'
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#1FA855] px-6 text-[14px] font-semibold text-[#F4EEE3] transition-colors hover:bg-[#188F46]"
-            >
-              <WhatsAppIcon className="h-4 w-4" />
-              <span>WhatsApp</span>
-            </a>
+              <span>Request a Site Visit</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+
+            <div className="hidden md:flex items-center gap-3">
+              <a
+                href={buildPhoneUrl()}
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#D4AE5C] px-6 text-[14px] font-semibold text-[#070707] transition-colors hover:bg-[#E3C57E]"
+              >
+                <Phone className="h-4 w-4" aria-hidden="true" />
+                <span>Call Owner</span>
+              </a>
+              <a
+                href={buildWhatsAppUrl(
+                  'Hello S.L. Builders & Developers, I would like to speak with your civil engineers about my project.'
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full bg-[#1FA855] px-6 text-[14px] font-semibold text-[#F4EEE3] transition-colors hover:bg-[#188F46]"
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+                <span>WhatsApp</span>
+              </a>
+            </div>
           </>
         }
       />

@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, ChevronDown, ExternalLink, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, ChevronDown, MapPin, Phone } from 'lucide-react';
 import { HeroBanner } from '../components/HeroBanner';
 import { Toast } from '../components/Toast';
 import { WhatsAppIcon } from '../components/SocialIcons';
@@ -206,8 +206,8 @@ export function ContactPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#8F6E27] hover:text-[#181818] whitespace-nowrap"
                 >
-                  <span>Open in Google Maps</span>
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Get Directions</span>
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </div>
             </div>

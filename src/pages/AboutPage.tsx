@@ -50,6 +50,7 @@ export function AboutPage() {
                 variant="light"
                 loading="eager"
                 decoding="sync"
+                fetchPriority="high"
                 wrapperClassName="h-full w-full"
                 className="h-full w-full object-cover photo-warm-card"
               />

@@ -33,31 +33,38 @@ export function ProjectsPage() {
       />
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-        {/* Filter Pills: single horizontally scrollable row on mobile */}
-        <div
-          role="tablist"
-          aria-label="Filter projects by category"
-          className="flex flex-nowrap overflow-x-auto pb-1 no-scrollbar items-center justify-start sm:justify-center md:flex-wrap gap-2.5 sm:gap-3 -mx-4 px-4 sm:mx-0 sm:px-0"
-        >
-          {PROJECT_CATEGORIES.map((category) => {
-            const isActive = activeCategory === category;
-            return (
-              <button
-                key={category}
-                role="tab"
-                type="button"
-                aria-selected={isActive}
-                onClick={() => setActiveCategory(category)}
-                className={`shrink-0 whitespace-nowrap min-h-[44px] rounded-full px-5 sm:px-6 text-[13px] sm:text-[14px] font-semibold tracking-wide transition-all duration-200 cursor-pointer ${
-                  isActive
-                    ? 'bg-[#D4AE5C] text-[#070707] shadow-sm'
-                    : 'bg-[#111111] text-[#F4EEE3] border border-[#D4AE5C]/25 hover:border-[#D4AE5C]/65 hover:text-[#E3C57E]'
-                }`}
-              >
-                {category}
-              </button>
-            );
-          })}
+        {/* Filter Pills: single horizontally scrollable row on mobile with right-edge fade hint */}
+        <div className="relative -mx-4 sm:mx-0">
+          <div
+            role="tablist"
+            aria-label="Filter projects by category"
+            className="flex flex-nowrap overflow-x-auto pb-1 no-scrollbar items-center justify-start sm:justify-center md:flex-wrap gap-2 md:gap-3 px-4 pr-10 sm:px-0"
+          >
+            {PROJECT_CATEGORIES.map((category) => {
+              const isActive = activeCategory === category;
+              return (
+                <button
+                  key={category}
+                  role="tab"
+                  type="button"
+                  aria-selected={isActive}
+                  onClick={() => setActiveCategory(category)}
+                  className={`shrink-0 whitespace-nowrap min-h-[38px] md:min-h-[44px] rounded-full px-3.5 py-2 md:px-6 md:py-2.5 text-xs md:text-[14px] font-semibold tracking-wide transition-all duration-200 cursor-pointer ${
+                    isActive
+                      ? 'bg-[#D4AE5C] text-[#070707] shadow-sm'
+                      : 'bg-[#111111] text-[#F4EEE3] border border-[#D4AE5C]/25 hover:border-[#D4AE5C]/65 hover:text-[#E3C57E]'
+                  }`}
+                >
+                  {category}
+                </button>
+              );
+            })}
+          </div>
+          {/* Right-edge cream gradient fade cueing horizontal scroll on phones */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute right-0 top-0 bottom-1 w-10 bg-gradient-to-l from-[#F4EEE3] via-[#F4EEE3]/70 to-transparent md:hidden"
+          />
         </div>
 
         {/* Gallery Grid */}

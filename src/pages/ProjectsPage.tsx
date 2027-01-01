@@ -29,15 +29,15 @@ export function ProjectsPage() {
         subtitle="Quality Work. Lasting Impact."
         breadcrumb="Projects"
         image={HERO_IMAGES.projects}
-        imageAlt="Sleek architectural villa with warm LED exterior lights and paved driveway"
+        imageAlt="Modern villa exterior with warm exterior lighting and driveway"
       />
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-        {/* Filter Pills */}
+        {/* Filter Pills: single horizontally scrollable row on mobile */}
         <div
           role="tablist"
           aria-label="Filter projects by category"
-          className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3"
+          className="flex flex-nowrap overflow-x-auto pb-1 no-scrollbar items-center justify-start sm:justify-center md:flex-wrap gap-2.5 sm:gap-3 -mx-4 px-4 sm:mx-0 sm:px-0"
         >
           {PROJECT_CATEGORIES.map((category) => {
             const isActive = activeCategory === category;
@@ -48,7 +48,7 @@ export function ProjectsPage() {
                 type="button"
                 aria-selected={isActive}
                 onClick={() => setActiveCategory(category)}
-                className={`min-h-[44px] rounded-full px-5 sm:px-6 text-[13px] sm:text-[14px] font-semibold tracking-wide transition-all duration-200 cursor-pointer ${
+                className={`shrink-0 whitespace-nowrap min-h-[44px] rounded-full px-5 sm:px-6 text-[13px] sm:text-[14px] font-semibold tracking-wide transition-all duration-200 cursor-pointer ${
                   isActive
                     ? 'bg-[#D4AE5C] text-[#070707] shadow-sm'
                     : 'bg-[#111111] text-[#F4EEE3] border border-[#D4AE5C]/25 hover:border-[#D4AE5C]/65 hover:text-[#E3C57E]'
@@ -64,7 +64,7 @@ export function ProjectsPage() {
         {filteredProjects.length > 0 ? (
           <motion.div
             layout
-            className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 sm:gap-6"
+            className="mt-9 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 sm:gap-6"
           >
             <AnimatePresence mode="popLayout">
               {filteredProjects.map((project) => (
@@ -76,7 +76,7 @@ export function ProjectsPage() {
                   initial={{ opacity: 0, scale: 0.96 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.96 }}
-                  transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
                   aria-label={`View details for ${project.title}`}
                   className="group text-left overflow-hidden rounded-2xl border border-[#DFD6C5] bg-[#FBF8F2] shadow-sm transition-all duration-300 hover:border-[#D4AE5C]/60 hover:shadow-lg cursor-pointer"
                 >
@@ -90,7 +90,7 @@ export function ProjectsPage() {
                     />
                     <div
                       aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-[#070707]/80 via-transparent to-transparent"
+                      className="absolute inset-0 bg-gradient-to-t from-[#070707]/82 via-transparent to-transparent"
                     />
                     <span className="absolute left-3.5 top-3.5 rounded-full bg-[#070707]/85 border border-[#D4AE5C]/45 px-3 py-1 text-[11px] font-semibold tracking-wide text-[#D4AE5C]">
                       {project.category}
@@ -99,7 +99,7 @@ export function ProjectsPage() {
                       <h3 className="font-display text-[19px] font-semibold text-[#F4EEE3] leading-snug group-hover:text-[#E3C57E] transition-colors">
                         {project.title}
                       </h3>
-                      <p className="mt-1 inline-flex items-center gap-1 text-[12px] text-[#F4EEE3]/80">
+                      <p className="mt-1 inline-flex items-center gap-1 text-[12px] text-[#F4EEE3]/85">
                         <MapPin className="h-3.5 w-3.5 text-[#D4AE5C]" aria-hidden="true" />
                         <span>{project.location}</span>
                       </p>
@@ -127,6 +127,10 @@ export function ProjectsPage() {
             </button>
           </div>
         )}
+
+        <p className="mt-8 text-center text-[12px] sm:text-[13px] text-[#524D46]">
+          Representative portfolio preview. Completed Harihar project photos will be updated on launch.
+        </p>
       </section>
 
       <CTABanner

@@ -45,9 +45,13 @@ export interface ValueItem {
   icon: 'award' | 'clock' | 'searchCheck' | 'thumbsUp';
 }
 
+const MAP_QUERY = encodeURIComponent(
+  'S.L Builders and Developers, Harapanahalli Rd, Guttur, Harihar, Karnataka 577601'
+);
+
 export const SITE = {
-  brandLine1: 'S.L. BUILDERS &',
-  brandLine2: 'DEVELOPERS',
+  brandLine1: 'S.L. Builders &',
+  brandLine2: 'Developers',
   brandFull: 'S.L. Builders & Developers',
   tagline: 'Satisfaction with work',
   subtitle: 'Civil Construction • Architecture • Real Estate',
@@ -56,7 +60,7 @@ export const SITE = {
   whatsappNumber: '918884061419',
   address: 'Harapanahalli Rd, Guttur, Harihar, Karnataka 577601',
   addressShort: 'Harapanahalli Rd, Guttur, Harihar 577601',
-  serviceArea: 'Harihar & Davanagere',
+  serviceArea: 'Harihar and Davanagere',
   founderName: 'Rakesh Talvar',
   founderCredentials: 'B.E. Civil, M.Tech in CAD Structures',
   founderCredentialsShort: 'B.E. Civil, M.Tech',
@@ -64,12 +68,9 @@ export const SITE = {
   googleRating: '5.0★',
   googleReviewsCount: '45 Reviews',
   googleReviewsLabel: '45 Google Reviews',
-  copyrightYear: 2027,
-  copyright: '© 2027 S.L. Builders & Developers, Harihar.',
-  mapEmbedUrl:
-    'https://www.google.com/maps?q=Guttur,+Harihar,+Karnataka+577601&output=embed',
-  mapExternalUrl:
-    'https://www.google.com/maps/search/?api=1&query=Harapanahalli+Rd,+Guttur,+Harihar,+Karnataka+577601',
+  copyright: '© 2021–2027 S.L. Builders & Developers, Harihar.',
+  mapEmbedUrl: `https://maps.google.com/maps?q=${MAP_QUERY}&t=&z=16&ie=UTF8&iwloc=&output=embed`,
+  mapExternalUrl: `https://www.google.com/maps/search/?api=1&query=${MAP_QUERY}`,
   socials: {
     instagram: 'https://www.instagram.com/sl_builders_and_developers/',
     facebook: '',
@@ -128,110 +129,117 @@ export const HOME_STATS = [
   },
 ];
 
+/* 6 strictly unique images on Home: no duplicates, exact subject match */
 export const EXPERTISE_ITEMS: ExpertiseItem[] = [
   {
     id: 'construction',
     title: 'Construction',
-    image: '/images/service-construction.jpg',
-    alt: 'Modern completed duplex house built with warm architectural finishes',
+    image: '/images/project-5.jpg',
+    alt: 'Active RCC slab construction site with steel reinforcement and engineers',
   },
   {
     id: 'architecture',
     title: 'Architecture',
-    image: '/images/service-elevation.jpg',
-    alt: 'Contemporary architectural elevation design for a luxury two-story residence',
+    image: '/images/project-1.jpg',
+    alt: 'Modern architectural villa exterior with warm lighting',
   },
   {
     id: 'land-development',
     title: 'Land Development',
     image: '/images/service-land.jpg',
-    alt: 'Aerial view of a planned plotted residential layout with green avenues',
+    alt: 'Aerial view of a planned residential layout with paved roads and trees',
   },
   {
     id: 'elevations',
     title: '2D/3D Elevations',
-    image: '/images/service-estimation.jpg',
-    alt: 'Architectural plans, scale ruler, and yellow safety helmet on a drafting desk',
+    image: '/images/service-elevation.jpg',
+    alt: '3D exterior elevation render of a modern two-story house',
   },
   {
     id: 'plan-approvals',
     title: 'Plan Approvals',
     image: '/images/service-approvals.jpg',
-    alt: 'Floor plan drawing alongside a wooden architectural scale model',
+    alt: 'Printed architectural floor plan alongside a wooden house scale model',
   },
   {
     id: 'interior-works',
     title: 'Interior Works',
     image: '/images/service-interior.jpg',
-    alt: 'Warm luxury modern living room interior with soft gold cove lighting',
+    alt: 'Modern warm living room interior with sofa and recessed lighting',
   },
 ];
 
+/* 6 strictly unique images on Services: no duplicates, exact subject match */
 export const SERVICES: ServiceItem[] = [
   {
     id: 'residential-commercial-construction',
     title: 'Residential & Commercial Construction',
-    shortDesc: 'End-to-end RCC turnkey construction built with quality materials and disciplined supervision.',
+    shortDesc: 'Complete RCC building construction using verified materials and daily site supervision.',
     image: '/images/service-construction.jpg',
-    alt: 'Completed modern Indian duplex residential exterior under golden light',
+    alt: 'Completed modern duplex house exterior with stone and wood finishes',
     icon: 'home',
     whatsappMessage:
-      'Hello S.L. Builders & Developers, I would like to enquire about Residential & Commercial Construction.',
+      'Hello S.L. Builders & Developers, I would like to enquire about Residential and Commercial Construction.',
   },
   {
     id: 'structural-details-estimation',
     title: 'Structural Details & Estimation',
-    shortDesc: 'Engineered structural drawings, steel bar bending schedules, and transparent cost estimates.',
+    shortDesc: 'Structural drawings, reinforcement schedules, and clear item-wise cost estimates.',
     image: '/images/service-estimation.jpg',
-    alt: 'Architectural blueprints, yellow hard hat, and drafting scale on a wooden desk',
+    alt: 'Structural blueprints, yellow safety helmet, and drafting scale on a desk',
     icon: 'ruler',
     whatsappMessage:
-      'Hello S.L. Builders & Developers, I would like to enquire about Structural Details & Estimation.',
+      'Hello S.L. Builders & Developers, I would like to enquire about Structural Details and Estimation.',
   },
   {
     id: 'land-development-conversion',
     title: 'Land Development & Conversion',
-    shortDesc: 'Layout planning, plot demarcation, site leveling, and land conversion assistance.',
+    shortDesc: 'Layout planning, plot marking, road formation, and land conversion support.',
     image: '/images/service-land.jpg',
-    alt: 'Aerial drone view of a developed plotted residential layout with paved roads',
+    alt: 'Aerial view of a plotted residential layout with roads and park area',
     icon: 'map',
     whatsappMessage:
-      'Hello S.L. Builders & Developers, I would like to enquire about Land Development & Conversion.',
+      'Hello S.L. Builders & Developers, I would like to enquire about Land Development and Conversion.',
   },
   {
     id: 'civil-plans-approvals',
     title: 'Civil Plans & Plan Approvals',
-    shortDesc: 'Vastu-aligned municipal sanction drawings and hassle-free local authority approvals.',
+    shortDesc: 'Vastu-aligned sanction drawings and local authority plan approval documentation.',
     image: '/images/service-approvals.jpg',
-    alt: 'Architectural floor plan drawing beside a minimalist wooden house model',
+    alt: 'Floor plan drawing next to a wooden scale model of a house',
     icon: 'fileCheck',
     whatsappMessage:
-      'Hello S.L. Builders & Developers, I would like to enquire about Civil Plans & Plan Approvals.',
+      'Hello S.L. Builders & Developers, I would like to enquire about Civil Plans and Plan Approvals.',
   },
   {
     id: '2d-3d-house-plans-elevations',
     title: '2D/3D House Plans & Elevations',
-    shortDesc: 'Practical floor layouts paired with photorealistic 3D exterior elevation renders.',
+    shortDesc: 'Practical floor layouts paired with clear 3D front and side elevation views.',
     image: '/images/service-elevation.jpg',
-    alt: 'Realistic 3D exterior elevation render of a modern two-story home',
+    alt: '3D exterior elevation view of a modern two-story residence',
     icon: 'box',
     whatsappMessage:
-      'Hello S.L. Builders & Developers, I would like to enquire about 2D/3D House Plans & Elevations.',
+      'Hello S.L. Builders & Developers, I would like to enquire about 2D/3D House Plans and Elevations.',
   },
   {
     id: 'interior-exterior-design',
     title: 'Interior & Exterior Design',
-    shortDesc: 'Warm, timeless living interiors, false ceilings, facade cladding, and lighting design.',
+    shortDesc: 'Functional interiors, false ceilings, facade cladding, and outdoor lighting plans.',
     image: '/images/service-interior.jpg',
-    alt: 'Warm beige and gold luxury modern living room interior design',
+    alt: 'Modern living room interior with warm wood accents and lighting',
     icon: 'palette',
     whatsappMessage:
-      'Hello S.L. Builders & Developers, I would like to enquire about Interior & Exterior Design.',
+      'Hello S.L. Builders & Developers, I would like to enquire about Interior and Exterior Design.',
   },
 ];
 
 export const SERVICE_DROPDOWN_OPTIONS = [
-  ...SERVICES.map((s) => s.title),
+  'House / Commercial Construction',
+  'Structural Details and Estimation',
+  'Land Development and Conversion',
+  'Civil Plans and Approvals',
+  '2D/3D Plans and Elevations',
+  'Interior and Exterior Design',
   'Other',
 ];
 
@@ -246,69 +254,69 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'project-1',
-    title: 'Dusk Courtyard Villa',
+    title: 'Duplex House Design',
     category: 'Residential',
-    location: 'Guttur, Harihar',
+    location: 'Harihar',
     image: '/images/project-1.jpg',
-    alt: 'Modern warm-lit luxury two-story villa exterior at dusk',
+    alt: 'Modern duplex house exterior with warm lighting and landscaped yard',
     summary:
-      'A two-story contemporary residence featuring natural stone cladding, warm timber soffits, and recessed architectural lighting.',
-    scope: 'Full Civil Construction & Exterior Lighting',
+      'Two-story family residence built with stone cladding, wood soffit panels, and practical exterior lighting.',
+    scope: 'Civil Construction and Exterior Lighting',
   },
   {
     id: 'project-2',
-    title: 'Harapanahalli Commercial Hub',
+    title: 'Commercial Building',
     category: 'Commercial',
     location: 'Harihar',
     image: '/images/project-2.jpg',
-    alt: 'Sleek glass and concrete commercial office building at golden hour',
+    alt: 'Multi-story commercial building facade with dark cladding and glass balconies',
     summary:
-      'Three-story modern commercial office complex engineered with bronze-tinted glazing, column-free floor plates, and clean facade geometry.',
-    scope: 'Structural Design & Turnkey Execution',
+      'Multi-floor commercial complex with open floor layouts, strong RCC framing, and clean street frontage.',
+    scope: 'Structural Design and Turnkey Construction',
   },
   {
     id: 'project-3',
-    title: 'Ivory & Brass Living Suite',
+    title: 'Modern Living Room Interior',
     category: 'Interiors',
     location: 'Davanagere',
     image: '/images/project-3.jpg',
-    alt: 'Warm luxury modern living room with sofa and ceiling cove lighting',
+    alt: 'Warm modern living room interior with sofa, coffee table, and floor lamp',
     summary:
-      'Calm open-plan living and dining interior dressed in ivory marble, warm oak paneling, and subtle brushed gold cove lighting.',
-    scope: 'Interior Architecture & Custom Woodwork',
+      'Practical living room layout finished with muted wall tones, wood furniture, and soft warm lighting.',
+    scope: 'Interior Layout and Custom Woodwork',
   },
   {
     id: 'project-4',
-    title: 'Tri-Level Urban Duplex',
+    title: '3-Floor Residential House',
     category: 'Residential',
     location: 'Harihar',
     image: '/images/project-4.jpg',
-    alt: 'Contemporary three-floor duplex white and wood facade residence',
+    alt: 'Contemporary white and wood three-floor residential house exterior',
     summary:
-      'Space-optimized three-floor family duplex combining crisp ivory plasterwork, vertical teak louvers, and glass balconies.',
-    scope: '2D/3D Elevation, Approvals & Construction',
+      'Spacious multi-floor home featuring wide balconies, wood ceiling accents, and bright daylight rooms.',
+    scope: '2D/3D Elevation, Approvals and Construction',
   },
   {
     id: 'project-5',
-    title: 'Guttur RCC Framework Site',
+    title: 'Ongoing RCC Slab Work',
     category: 'Ongoing',
     location: 'Guttur, Harihar',
     image: '/images/project-5.jpg',
-    alt: 'Active multi-floor RCC concrete pillar and slab construction site with scaffolding',
+    alt: 'Engineers inspecting steel reinforcement during RCC slab construction',
     summary:
-      'Multi-level reinforced concrete construction currently advancing through structural slab and masonry stages under daily supervision.',
-    scope: 'Structural Engineering & Site Supervision',
+      'Reinforced concrete slab preparation and steel binding currently progressing under daily engineering checks.',
+    scope: 'Structural Engineering and Site Supervision',
   },
   {
     id: 'project-6',
-    title: 'Cantilevered Modern Residence',
+    title: 'Contemporary Home Exterior',
     category: 'Residential',
     location: 'Davanagere',
     image: '/images/project-6.jpg',
-    alt: 'Modern minimalist white and charcoal residential house exterior',
+    alt: 'Modern white, charcoal, and wood residential house exterior',
     summary:
-      'Minimalist white and charcoal home characterized by crisp cantilevered overhangs, warm timber entry accents, and soft wall lighting.',
-    scope: 'Architecture & Turnkey Construction',
+      'Clean contemporary exterior combining plastered walls, dark metal fascia, and vertical wood cladding.',
+    scope: 'Architectural Planning and Construction',
   },
 ];
 
@@ -316,37 +324,37 @@ export const PROCESS_STEPS: ProcessStep[] = [
   {
     number: '01',
     title: 'Consultation',
-    description: 'Share your plot details, ideas, and project requirements with our team.',
+    description: 'Share your plot details, budget range, and building requirements with our team.',
     icon: 'message',
   },
   {
     number: '02',
-    title: 'Site Visit & Requirements',
-    description: 'We visit the site in Harihar/Davanagere to assess measurements and conditions.',
+    title: 'Site Visit and Requirements',
+    description: 'We visit your site in Harihar or Davanagere to check measurements and ground conditions.',
     icon: 'mapPin',
   },
   {
     number: '03',
-    title: 'Planning & 2D/3D Design',
-    description: 'Detailed civil plans, floor layouts, and realistic 3D elevations.',
+    title: 'Planning and 2D/3D Design',
+    description: 'Clear floor plans, structural layouts, and 3D exterior elevation views.',
     icon: 'layers',
   },
   {
     number: '04',
-    title: 'Estimate & Approval',
-    description: 'Transparent structural estimation, plan approvals, and final timeline.',
+    title: 'Estimate and Approval',
+    description: 'Detailed cost estimation, municipal plan approvals, and confirmed schedule.',
     icon: 'clipboard',
   },
   {
     number: '05',
-    title: 'Construction & Execution',
-    description: 'Skilled execution using quality materials and regular site supervision.',
+    title: 'Construction and Execution',
+    description: 'Quality construction with verified materials and regular on-site engineering checks.',
     icon: 'hardHat',
   },
   {
     number: '06',
     title: 'Handover',
-    description: 'Final inspection and on-time handover of your completed dream space.',
+    description: 'Final walkthrough, finishing checks, and scheduled handover of your completed building.',
     icon: 'key',
   },
 ];

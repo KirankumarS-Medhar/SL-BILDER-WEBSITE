@@ -12,6 +12,7 @@ import {
 import { HeroBanner } from '../components/HeroBanner';
 import { SafeImage } from '../components/SafeImage';
 import { CTABanner } from '../components/CTABanner';
+import { AmpText } from '../components/BrandText';
 import { WhatsAppIcon } from '../components/SocialIcons';
 import {
   buildPhoneUrl,
@@ -48,13 +49,12 @@ export function ServicesPage() {
             return (
               <motion.article
                 key={service.id}
-                initial={{ opacity: 0, y: 16 }}
+                initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.12 }}
-                transition={{ duration: 0.45, delay: idx * 0.05 }}
+                transition={{ duration: 0.4, delay: idx * 0.04 }}
                 className="group flex flex-col overflow-hidden rounded-2xl border border-[#DFD6C5] bg-[#FBF8F2] shadow-sm transition-all duration-300 hover:border-[#D4AE5C]/55 hover:shadow-md"
               >
-                {/* Top Photo */}
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#EBE3D5]">
                   <SafeImage
                     src={service.image}
@@ -65,14 +65,13 @@ export function ServicesPage() {
                   />
                 </div>
 
-                {/* Overlapping Gold Line Icon Badge */}
                 <div className="relative px-5 pt-0 pb-6 flex flex-1 flex-col">
                   <div className="-mt-6 mb-3.5 inline-flex h-12 w-12 items-center justify-center rounded-xl border border-[#D4AE5C]/50 bg-[#0F0F0F] text-[#D4AE5C] shadow-md">
                     <Icon className="h-5 w-5 stroke-[1.9]" aria-hidden="true" />
                   </div>
 
                   <h2 className="font-display text-[19px] sm:text-[20px] font-semibold leading-snug text-[#181818]">
-                    {service.title}
+                    <AmpText text={service.title} />
                   </h2>
 
                   <p className="mt-2 text-[14px] leading-relaxed text-[#524D46] flex-1">
@@ -100,7 +99,6 @@ export function ServicesPage() {
         </div>
       </section>
 
-      {/* Bottom CTA Banner */}
       <CTABanner
         heading="Need Expert Advice?"
         subtext="Talk to our civil engineers for a customized solution."
@@ -116,7 +114,7 @@ export function ServicesPage() {
             </a>
             <a
               href={buildWhatsAppUrl(
-                'Hello S.L. Builders & Developers, I would like to speak with your civil engineers for project advice.'
+                'Hello S.L. Builders & Developers, I would like to speak with your civil engineers about my project.'
               )}
               target="_blank"
               rel="noopener noreferrer"

@@ -1,6 +1,7 @@
 import { type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
+import { AmpText } from './BrandText';
 import { SafeImage } from './SafeImage';
 
 interface CTABannerProps {
@@ -48,11 +49,11 @@ export function CTABanner({
               className="font-display font-semibold text-[#F4EEE3] leading-snug"
               style={{ fontSize: 'clamp(1.45rem, 2.5vw, 2rem)' }}
             >
-              {heading}
+              <AmpText text={heading} />
             </h2>
             {subtext && (
-              <p className="mt-1 text-[14px] sm:text-[15px] text-[#F4EEE3]/75">
-                {subtext}
+              <p className="mt-1 text-[14px] sm:text-[15px] text-[#F4EEE3]/78">
+                <AmpText text={subtext} />
               </p>
             )}
           </div>

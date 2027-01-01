@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, ExternalLink, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, ChevronDown, ExternalLink, MapPin, Phone } from 'lucide-react';
 import { HeroBanner } from '../components/HeroBanner';
 import { Toast } from '../components/Toast';
 import { WhatsAppIcon } from '../components/SocialIcons';
@@ -48,7 +48,7 @@ function validateForm(values: FormValues): FormErrors {
     errors.name = 'Please enter your name (at least 2 characters).';
   }
   if (!INDIAN_MOBILE_REGEX.test(cleanedPhone)) {
-    errors.phone = 'Enter a valid 10-digit Indian mobile number starting with 6–9.';
+    errors.phone = 'Enter a valid 10-digit Indian mobile number starting with 6-9.';
   }
   if (trimmedLocation.length < 2) {
     errors.location = 'Please enter your site location (e.g., Harihar, Guttur, Davanagere).';
@@ -67,10 +67,7 @@ export function ContactPage() {
   const [submittedUrl, setSubmittedUrl] = useState<string | null>(null);
   const [toastMsg, setToastMsg] = useState<string | null>(null);
 
-  const handleChange = (
-    field: keyof FormValues,
-    value: string
-  ) => {
+  const handleChange = (field: keyof FormValues, value: string) => {
     setValues((prev) => ({ ...prev, [field]: value }));
     if (errors[field as keyof FormErrors]) {
       setErrors((prev) => ({ ...prev, [field]: undefined }));
@@ -112,17 +109,17 @@ export function ContactPage() {
         subtitle="Let's Build Something Together"
         breadcrumb="Contact"
         image={HERO_IMAGES.contact}
-        imageAlt="Contemporary dark-framed modern luxury house exterior at warm twilight"
+        imageAlt="Contemporary dark-framed modern house exterior at twilight"
       />
 
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-18 lg:py-20">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start lg:gap-12">
           {/* Left: Contact Details + Map */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5 }}
+            transition={{ duration: 0.45 }}
             className="lg:col-span-6 space-y-6"
           >
             <h2
@@ -133,7 +130,6 @@ export function ContactPage() {
             </h2>
 
             <div className="space-y-4">
-              {/* Call Owner */}
               <a
                 href={buildPhoneUrl()}
                 className="group flex items-center gap-4 rounded-2xl border border-[#DFD6C5] bg-[#FBF8F2] p-4 transition-colors hover:border-[#D4AE5C]/60"
@@ -151,7 +147,6 @@ export function ContactPage() {
                 </div>
               </a>
 
-              {/* WhatsApp */}
               <a
                 href={buildWhatsAppUrl()}
                 target="_blank"
@@ -171,7 +166,6 @@ export function ContactPage() {
                 </div>
               </a>
 
-              {/* Location */}
               <div className="flex items-start gap-4 rounded-2xl border border-[#DFD6C5] bg-[#FBF8F2] p-4">
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#D4AE5C]/18 text-[#B08A3A]">
                   <MapPin className="h-5 w-5" aria-hidden="true" />
@@ -190,11 +184,11 @@ export function ContactPage() {
               </div>
             </div>
 
-            {/* Embedded Google Map with warm desaturated styling & fallback link */}
+            {/* Single consistent map embed + one clean external button below */}
             <div className="overflow-hidden rounded-2xl border border-[#DFD6C5] bg-[#EBE3D5] shadow-sm">
               <div className="relative h-[230px] w-full">
                 <iframe
-                  title="Map showing Guttur, Harihar, Karnataka 577601"
+                  title="Map showing S.L. Builders and Developers on Harapanahalli Rd, Guttur, Harihar"
                   src={SITE.mapEmbedUrl}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
@@ -210,7 +204,7 @@ export function ContactPage() {
                   href={SITE.mapExternalUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#8F6E27] hover:text-[#181818]"
+                  className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-[#8F6E27] hover:text-[#181818] whitespace-nowrap"
                 >
                   <span>Open in Google Maps</span>
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -221,22 +215,21 @@ export function ContactPage() {
 
           {/* Right: Obsidian Dark Enquiry Card */}
           <motion.div
-            initial={{ opacity: 0, y: 16 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.5, delay: 0.08 }}
+            transition={{ duration: 0.45, delay: 0.06 }}
             className="lg:col-span-6"
           >
             <div className="rounded-2xl border border-[#D4AE5C]/35 bg-[#0F0F0F] p-6 sm:p-8 text-[#F4EEE3] shadow-xl">
               <h2 className="font-display text-[26px] sm:text-[30px] font-semibold text-[#F4EEE3]">
                 Send Enquiry
               </h2>
-              <p className="mt-1.5 text-[14px] text-[#F4EEE3]/70">
-                Share your project details — we&apos;ll open your pre-filled enquiry directly in WhatsApp.
+              <p className="mt-1.5 text-[14px] text-[#F4EEE3]/72">
+                Share your plot or building details to send your enquiry directly on WhatsApp.
               </p>
 
               <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-4">
-                {/* Your Name */}
                 <div>
                   <label
                     htmlFor="contact-name"
@@ -263,7 +256,6 @@ export function ContactPage() {
                   )}
                 </div>
 
-                {/* Phone Number */}
                 <div>
                   <label
                     htmlFor="contact-phone"
@@ -292,7 +284,6 @@ export function ContactPage() {
                   )}
                 </div>
 
-                {/* Project Type */}
                 <div>
                   <label
                     htmlFor="contact-project-type"
@@ -300,21 +291,30 @@ export function ContactPage() {
                   >
                     Project Type
                   </label>
-                  <select
-                    id="contact-project-type"
-                    value={values.projectType}
-                    onChange={(e) => handleChange('projectType', e.target.value)}
-                    className="w-full min-h-[48px] rounded-xl border border-[#D4AE5C]/25 bg-[#1A1A1A] px-4 text-[14px] text-[#F4EEE3] transition-colors focus:border-[#D4AE5C] focus:outline-none focus:ring-1 focus:ring-[#D4AE5C]"
-                  >
-                    {SERVICE_DROPDOWN_OPTIONS.map((option) => (
-                      <option key={option} value={option} className="bg-[#1A1A1A] text-[#F4EEE3]">
-                        {option}
-                      </option>
-                    ))}
-                  </select>
+                  <div className="relative">
+                    <select
+                      id="contact-project-type"
+                      value={values.projectType}
+                      onChange={(e) => handleChange('projectType', e.target.value)}
+                      className="w-full min-h-[48px] appearance-none truncate rounded-xl border border-[#D4AE5C]/25 bg-[#1A1A1A] pl-4 pr-10 text-[14px] text-[#F4EEE3] transition-colors focus:border-[#D4AE5C] focus:outline-none focus:ring-1 focus:ring-[#D4AE5C]"
+                    >
+                      {SERVICE_DROPDOWN_OPTIONS.map((option) => (
+                        <option
+                          key={option}
+                          value={option}
+                          className="bg-[#1A1A1A] text-[#F4EEE3]"
+                        >
+                          {option}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#D4AE5C]"
+                    />
+                  </div>
                 </div>
 
-                {/* Location */}
                 <div>
                   <label
                     htmlFor="contact-location"
@@ -340,7 +340,6 @@ export function ContactPage() {
                   )}
                 </div>
 
-                {/* Message */}
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
                     <label
@@ -358,7 +357,7 @@ export function ContactPage() {
                     rows={4}
                     required
                     maxLength={500}
-                    placeholder="Tell us about your plot size, preferred floor count, or timeline"
+                    placeholder="Share plot size, number of floors, or expected start date"
                     value={values.message}
                     onChange={(e) => handleChange('message', e.target.value)}
                     aria-invalid={Boolean(errors.message)}
@@ -387,7 +386,7 @@ export function ContactPage() {
                     Message ready in WhatsApp
                   </p>
                   <p className="mt-1 text-[#F4EEE3]/75">
-                    If WhatsApp didn&apos;t open automatically, tap below to send your enquiry.
+                    If WhatsApp did not open automatically, tap below to send your enquiry.
                   </p>
                   <a
                     href={submittedUrl}
@@ -407,7 +406,6 @@ export function ContactPage() {
 
       {/* Bottom Skyline Strip */}
       <section className="relative w-full overflow-hidden bg-[#070707] border-t border-[#D4AE5C]/25 py-10 sm:py-12">
-        {/* Left subtle gold architectural skyline SVG */}
         <svg
           aria-hidden="true"
           viewBox="0 0 280 90"
@@ -427,7 +425,6 @@ export function ContactPage() {
           />
         </svg>
 
-        {/* Right subtle gold architectural skyline SVG */}
         <svg
           aria-hidden="true"
           viewBox="0 0 280 90"

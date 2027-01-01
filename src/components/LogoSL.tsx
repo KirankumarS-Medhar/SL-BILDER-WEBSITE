@@ -1,18 +1,19 @@
+import { AmpText } from './BrandText';
+
 interface LogoSLProps {
   className?: string;
   compact?: boolean;
 }
 
 /**
- * Custom crisp SVG interlocking SL monogram integrated with a minimal architectural roofline.
- * Pure brushed gold on transparent ground — zero boxy background.
+ * Custom brushed-gold SVG interlocking SL monogram with a minimal architectural roofline.
  */
 export function LogoSL({ className = '', compact = false }: LogoSLProps) {
   return (
     <div className={`inline-flex items-center gap-2.5 sm:gap-3 select-none ${className}`}>
       <svg
-        width={compact ? 36 : 44}
-        height={compact ? 36 : 44}
+        width={compact ? 36 : 42}
+        height={compact ? 36 : 42}
         viewBox="0 0 64 64"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -27,7 +28,6 @@ export function LogoSL({ className = '', compact = false }: LogoSLProps) {
           </linearGradient>
         </defs>
 
-        {/* Minimal architectural pitched roofline & ridge peak */}
         <path
           d="M10 21L32 8L54 21"
           stroke="url(#slGoldGrad)"
@@ -44,7 +44,6 @@ export function LogoSL({ className = '', compact = false }: LogoSLProps) {
           opacity="0.7"
         />
 
-        {/* Subtle structural vertical pillar accents */}
         <path
           d="M10 25V48"
           stroke="url(#slGoldGrad)"
@@ -60,7 +59,6 @@ export function LogoSL({ className = '', compact = false }: LogoSLProps) {
           opacity="0.45"
         />
 
-        {/* Interlocking S & L architectural monogram */}
         <text
           x="16"
           y="46"
@@ -84,7 +82,6 @@ export function LogoSL({ className = '', compact = false }: LogoSLProps) {
           L
         </text>
 
-        {/* Ground foundation line */}
         <path
           d="M10 55H54"
           stroke="url(#slGoldGrad)"
@@ -94,11 +91,11 @@ export function LogoSL({ className = '', compact = false }: LogoSLProps) {
       </svg>
 
       {!compact && (
-        <div className="flex flex-col leading-none">
-          <span className="font-display text-[12px] sm:text-[13px] font-semibold tracking-[0.14em] text-[#F4EEE3] uppercase">
-            S.L. Builders &amp;
+        <div className="flex flex-col leading-none whitespace-nowrap">
+          <span className="font-display text-[12px] sm:text-[13px] font-semibold tracking-[0.12em] text-[#F4EEE3] uppercase">
+            <AmpText text="S.L. Builders &" />
           </span>
-          <span className="font-display text-[12px] sm:text-[13px] font-semibold tracking-[0.14em] text-[#D4AE5C] uppercase mt-1">
+          <span className="font-display text-[12px] sm:text-[13px] font-semibold tracking-[0.12em] text-[#D4AE5C] uppercase mt-1">
             Developers
           </span>
         </div>

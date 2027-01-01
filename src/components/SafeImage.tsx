@@ -18,9 +18,10 @@ export function SafeImage({
   className = '',
   wrapperClassName = '',
   loading = 'lazy',
+  decoding = 'async',
   ...props
 }: SafeImageProps) {
-  const [loaded, setLoaded] = useState(false);
+  const [loaded, setLoaded] = useState(loading === 'eager');
   const [failed, setFailed] = useState(false);
 
   const shimmerClass = variant === 'dark' ? 'shimmer-warm' : 'shimmer-ivory';
@@ -47,19 +48,16 @@ export function SafeImage({
   return (
     <div className={`relative overflow-hidden ${wrapperClassName}`}>
       {!loaded && (
-        <div
-          aria-hidden="true"
-          className={`absolute inset-0 ${shimmerClass}`}
-        />
+        <div aria-hidden="true" className={`absolute inset-0 ${shimmerClass}`} />
       )}
       <img
         src={src}
         alt={alt}
         loading={loading}
-        decoding="async"
+        decoding={decoding}
         onLoad={() => setLoaded(true)}
         onError={() => setFailed(true)}
-        className={`transition-opacity duration-500 ${
+        className={`transition-opacity duration-300 ${
           loaded ? 'opacity-100' : 'opacity-0'
         } ${className}`}
         {...props}

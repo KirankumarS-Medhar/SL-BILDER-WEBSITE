@@ -11,6 +11,7 @@ import {
 import { HeroBanner } from '../components/HeroBanner';
 import { SafeImage } from '../components/SafeImage';
 import { CTABanner } from '../components/CTABanner';
+import { AmpText } from '../components/BrandText';
 import { HERO_IMAGES, SITE, VALUE_ITEMS } from '../config/site';
 
 const VALUE_ICON_MAP = {
@@ -36,18 +37,19 @@ export function AboutPage() {
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
           {/* Left House Photo with Pinned Badge */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55 }}
+            transition={{ duration: 0.5 }}
             className="relative lg:col-span-5"
           >
             <div className="overflow-hidden rounded-2xl border border-[#DFD6C5] bg-[#EBE3D5] shadow-md aspect-[4/3]">
               <SafeImage
                 src={HERO_IMAGES.aboutHouse}
-                alt="Completed modern luxury duplex residence built by S.L. Builders & Developers"
+                alt="Completed modern duplex residence built in Harihar style"
                 variant="light"
                 loading="eager"
+                decoding="sync"
                 wrapperClassName="h-full w-full"
                 className="h-full w-full object-cover photo-warm-card"
               />
@@ -65,24 +67,31 @@ export function AboutPage() {
 
           {/* Right Narrative */}
           <motion.div
-            initial={{ opacity: 0, y: 18 }}
+            initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55, delay: 0.08 }}
+            transition={{ duration: 0.5, delay: 0.06 }}
             className="lg:col-span-7 pt-2 lg:pt-0"
           >
             <h2
               className="font-display font-semibold text-[#181818]"
               style={{ fontSize: 'clamp(1.75rem, 3vw, 2.45rem)' }}
             >
-              {SITE.brandFull}
+              <AmpText text={SITE.brandFull} />
             </h2>
 
             <p className="mt-4 text-[15px] sm:text-[16px] leading-[1.75] text-[#524D46] max-w-2xl">
-              Founded in {SITE.foundedDate} by <strong className="font-semibold text-[#181818]">{SITE.founderName}</strong> ({SITE.founderCredentials}), {SITE.brandFull} delivers reliable civil construction, architectural planning, 2D/3D design, structural estimation, and land development across {SITE.serviceArea}.
+              Founded in {SITE.foundedDate} by{' '}
+              <strong className="font-semibold text-[#181818]">{SITE.founderName}</strong> (
+              {SITE.founderCredentials}), S.L. Builders and Developers handles civil construction,
+              architectural planning, 2D/3D design, structural estimation, and land development across{' '}
+              {SITE.serviceArea}.
             </p>
             <p className="mt-3 text-[15px] sm:text-[16px] leading-[1.75] text-[#524D46] max-w-2xl">
-              Every residence and commercial structure is approached with disciplined engineering, transparent cost estimates, and close on-site supervision — reflecting our core commitment to <span className="font-semibold text-[#181818]">satisfaction with work</span> and lasting structural quality.
+              Every residential and commercial project is planned with clear drawings, item-wise cost
+              estimates, and direct site supervision. Our focus stays simple: solid workmanship,
+              honest timelines, and{' '}
+              <span className="font-semibold text-[#181818]">satisfaction with work</span>.
             </p>
 
             {/* Handwritten Signature */}
@@ -94,7 +103,7 @@ export function AboutPage() {
                 {SITE.founderName}
               </p>
               <p className="mt-1.5 text-[13px] font-medium text-[#524D46]">
-                Founder &amp; Director | {SITE.founderCredentialsShort}
+                <AmpText text={`Founder & Director | ${SITE.founderCredentialsShort}`} />
               </p>
             </div>
           </motion.div>
@@ -102,10 +111,10 @@ export function AboutPage() {
 
         {/* Authentic Metrics Strip */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.45 }}
           className="mt-14 sm:mt-16 rounded-2xl border border-[#D4AE5C]/35 bg-[#FBF8F2] shadow-sm overflow-hidden"
         >
           <div className="grid grid-cols-1 divide-y divide-[#DFD6C5] sm:grid-cols-3 sm:divide-y-0 sm:divide-x">
@@ -136,7 +145,7 @@ export function AboutPage() {
               <MapPin className="h-6 w-6 shrink-0 text-[#B08A3A]" aria-hidden="true" />
               <div>
                 <p className="font-display text-[19px] font-semibold text-[#181818] leading-tight">
-                  {SITE.serviceArea}
+                  <AmpText text="Harihar & Davanagere" />
                 </p>
                 <p className="text-[13px] text-[#524D46]">Service Area</p>
               </div>
@@ -162,7 +171,7 @@ export function AboutPage() {
                   initial={{ opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.45, delay: idx * 0.06 }}
+                  transition={{ duration: 0.4, delay: idx * 0.05 }}
                   className="flex flex-col items-center rounded-2xl border border-[#DFD6C5] bg-[#FBF8F2] px-4 py-7 text-center transition-colors hover:border-[#D4AE5C]/50"
                 >
                   <div className="flex h-14 w-14 items-center justify-center rounded-full border border-[#D4AE5C]/40 bg-[#F4EEE3] text-[#B08A3A]">

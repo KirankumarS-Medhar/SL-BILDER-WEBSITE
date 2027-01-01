@@ -39,7 +39,7 @@ export function Navbar() {
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link
           to="/"
-          aria-label={`${SITE.brandFull} — Home`}
+          aria-label={`${SITE.brandFull} Home`}
           className="inline-flex items-center min-h-[44px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AE5C] rounded-md"
         >
           <LogoSL />

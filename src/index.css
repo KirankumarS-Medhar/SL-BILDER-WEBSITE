@@ -1,0 +1,124 @@
+@import "tailwindcss";
+
+@theme {
+  /* Strict Pure Black + Gold + Warm Ivory Palette — ZERO blue/navy/slate */
+  --color-jet: #070707;
+  --color-obsidian: #0f0f0f;
+  --color-charcoal: #1a1a1a;
+  --color-charcoal-soft: #242424;
+  --color-gold: #d4ae5c;
+  --color-gold-hover: #e3c57e;
+  --color-gold-deep: #b08a3a;
+  --color-ivory: #f4eee3;
+  --color-ivory-card: #fbf8f2;
+  --color-ivory-border: #dfd6c5;
+  --color-ink: #181818;
+  --color-ink-muted: #524d46;
+  --color-whatsapp: #1fa855;
+  --color-whatsapp-hover: #188f46;
+
+  /* Typography */
+  --font-display: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-signature: "Great Vibes", "Playfair Display", cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #070707;
+    color: #181818;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #f4eee3;
+    color: #181818;
+  }
+
+  /* Accessible warm gold focus ring */
+  :focus-visible {
+    outline: 2px solid #d4ae5c;
+    outline-offset: 2px;
+  }
+
+  /* Override autofill blue tint on Chrome/Safari */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus,
+  textarea:-webkit-autofill,
+  select:-webkit-autofill {
+    -webkit-text-fill-color: #f4eee3;
+    -webkit-box-shadow: 0 0 0 1000px #1a1a1a inset;
+    transition: background-color 5000s ease-in-out 0s;
+    caret-color: #d4ae5c;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-signature {
+  font-family: var(--font-signature);
+}
+
+/* Warm-neutral photographic grading to eliminate any cool/blue sky cast */
+.photo-warm-hero {
+  filter: brightness(0.88) contrast(1.06) saturate(0.85) sepia(0.06);
+}
+
+.photo-warm-card {
+  filter: contrast(1.04) saturate(0.76) sepia(0.12) brightness(0.95);
+}
+
+/* Warm desaturated Google Map treatment (zero garish blue roads/water) */
+.map-warm {
+  filter: sepia(0.18) saturate(0.75) contrast(1.02) brightness(0.97);
+}
+
+/* Subtle gold hairline border */
+.gold-border {
+  border-color: rgba(212, 174, 92, 0.3);
+}
+
+/* Pure neutral warm shimmer animation for SafeImage loading */
+@keyframes shimmerWarm {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer-warm {
+  background: linear-gradient(
+    90deg,
+    #1a1a1a 0%,
+    #26221b 50%,
+    #1a1a1a 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmerWarm 1.6s ease-in-out infinite;
+}
+
+.shimmer-ivory {
+  background: linear-gradient(
+    90deg,
+    #e8e0d1 0%,
+    #f5efe4 50%,
+    #e8e0d1 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmerWarm 1.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmer-warm,
+  .shimmer-ivory {
+    animation: none;
+  }
+}
